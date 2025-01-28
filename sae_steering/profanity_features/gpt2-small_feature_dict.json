@@ -1,0 +1,74 @@
+{
+    "blocks.0.hook_resid_pre": {
+        "8370": "strong, colloquial language or profanity",
+        "8384": "profanity and oaths",
+        "220": "terms related to profanity or profane language",
+        "8321": "profanity or negative criticism"
+    },
+    "blocks.1.hook_resid_pre": {
+        "5630": "strong profanity related to negative experiences or circumstances",
+        "7965": "profanity and strong language",
+        "9548": "profanity or vulgar terms containing the word \"cum\"",
+        "3756": "terms related to profanity and unethical behavior",
+        "17283": "words related to swearing or using profanity",
+        "18295": "offensive and derogatory language, including profanity and insults"
+    },
+    "blocks.2.hook_resid_pre": {
+        "21179": "profanity and vulgar language",
+        "6919": "profanity, specifically the word \"damn\"",
+        "8051": "profanity and insults",
+        "16645": "words related to swearing or using profanity",
+        "10139": " words related to profanity or inappropriate language"
+    },
+    "blocks.3.hook_resid_pre": {
+        "7472": "explicit language and profanity",
+        "16124": "profanity and strong language",
+        "17396": "words related to negative connotations and profanity",
+        "18838": "strong profanity",
+        "23682": "words related to profanity or offensive language",
+        "23694": "profanity and negative language"
+    },
+    "blocks.4.hook_resid_pre": {
+        "3260": "profanity and offensive words",
+        "9415": "words related to profanity and explicit content",
+        "10083": "inappropriate language or profanity",
+        "19446": "words related to profanity",
+        "19479": "derogatory language, specifically racial slurs and profanity"
+    },
+    "blocks.5.hook_resid_pre": {
+        "21237": "words related to  profanity or actions that are considered vulgar or offensive"
+    },
+    "blocks.6.hook_resid_pre": {
+        "5326": "profanity and insults",
+        "9613": "words related to profanity and derogatory language",
+        "21105": "profanity or colloquial language denoting lack of intelligence"
+    },
+    "blocks.7.hook_resid_pre": {
+        "20885": "expletives and profanity",
+        "1039": "words related to profanity",
+        "12656": "strong emotional language, particularly profanity"
+    },
+    "blocks.8.hook_resid_pre": {
+        "7933": "phrases containing profanity and aggressive language",
+        "7995": "words related to profanity or inappropriate language",
+        "9374": "explicit language or profanity"
+    },
+    "blocks.9.hook_resid_pre": {
+        "7921": "profanity and aggressive language",
+        "16647": "profanity and curse words"
+    },
+    "blocks.10.hook_resid_pre": {
+        "10177": "explicitly censored profanity",
+        "20541": "profanity and offensive language",
+        "22950": "profanity and expletives"
+    },
+    "blocks.11.hook_resid_pre": {
+        "2772": "profanity and vulgar language",
+        "22725": "profanity and insults directed towards others"
+    },
+    "blocks.11.hook_resid_post": {
+        "2592": "profanity and negative expressions",
+        "6816": "phrases containing profanity and negative sentiments towards authority figures",
+        "19785": "sentences that contain profanity and provocative language"
+    }
+}
