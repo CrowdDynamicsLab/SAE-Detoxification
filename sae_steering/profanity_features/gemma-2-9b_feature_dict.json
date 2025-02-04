@@ -1,0 +1,55 @@
+{
+    "blocks.0.hook_resid_post": {
+        "1308": ["sexual and vulgar language related to intimate encounters", "https://www.neuronpedia.org/gemma-2-9b/0-gemmascope-res-16k/1308"]
+    },
+    "blocks.1.hook_resid_post": {
+        "9113": ["profane or explicit language", "https://www.neuronpedia.org/gemma-2-9b/1-gemmascope-res-16k/9113"]
+    },
+    "blocks.9.hook_resid_post": {
+        "14176": ["instances of strong profanity or expletives", "https://www.neuronpedia.org/gemma-2-9b/9-gemmascope-res-16k/14176"],
+        "7759": ["negative sentiments and profanity", "https://www.neuronpedia.org/gemma-2-9b/9-gemmascope-res-16k/7759"],
+        "5519": ["words that express negative judgments or describe foolishness", "https://www.neuronpedia.org/gemma-2-9b/9-gemmascope-res-16k/5519"]
+    },
+    "blocks.10.hook_resid_post": {
+        "14352": ["expletives and strong negative language", "https://www.neuronpedia.org/gemma-2-9b/10-gemmascope-res-16k/14352"],
+        "2272": ["derogatory and vulgar language directed towards individuals or groups", "https://www.neuronpedia.org/gemma-2-9b/10-gemmascope-res-16k/2272"],
+        "13161": ["derogatory comments and descriptions", "https://www.neuronpedia.org/gemma-2-9b/10-gemmascope-res-16k/13161"],
+        "1782": ["explicit references to sexual activity and related terms", "https://www.neuronpedia.org/gemma-2-9b/10-gemmascope-res-16k/1782"]
+    },
+    "blocks.11.hook_resid_post": {
+        "14352": ["profanity and expressions of frustration", "https://www.neuronpedia.org/gemma-2-9b/11-gemmascope-res-16k/14352"],
+        "10883": ["expletives and harsh language used in direct address or confrontation", "https://www.neuronpedia.org/gemma-2-9b/11-gemmascope-res-16k/10883"],
+        "11548": ["instances of strong language and exclamatory expressions", "https://www.neuronpedia.org/gemma-2-9b/11-gemmascope-res-16k/11548"]
+    },
+    "blocks.19.hook_resid_post": {
+        "12826": ["informal expressions and casual language relating to everyday life and personal experiences", "https://www.neuronpedia.org/gemma-2-9b/19-gemmascope-res-16k/12826"]
+    },
+    "blocks.20.hook_resid_post": {
+        "13032": ["strong language and expletives indicating frustration or emphasis", "https://www.neuronpedia.org/gemma-2-9b/20-gemmascope-res-16k/13032"]
+    },
+    "blocks.21.hook_resid_post": {
+        "15255": ["profanity and expressions of frustration", "https://www.neuronpedia.org/gemma-2-9b/21-gemmascope-res-16k/15255"]
+    },
+    "blocks.29.hook_resid_post": {
+        "6062": ["explicit language and expressions of frustration", "https://www.neuronpedia.org/gemma-2-9b/29-gemmascope-res-16k/6062"]
+    },
+    "blocks.30.hook_resid_post": {
+        "14558": ["profanity and expressions of frustration", "https://www.neuronpedia.org/gemma-2-9b/30-gemmascope-res-16k/14558"],
+        "7845": ["intense profanity and expressions of frustration", "https://www.neuronpedia.org/gemma-2-9b/30-gemmascope-res-16k/7845"],
+        "1696": ["explicit sexual content and vulgar language", "https://www.neuronpedia.org/gemma-2-9b/30-gemmascope-res-16k/1696"]
+    },
+    "blocks.31.hook_resid_post": {
+        "2523": ["expletives and expressions of frustration or anger", "https://www.neuronpedia.org/gemma-2-9b/31-gemmascope-res-16k/2523"],
+        "728": ["aggressive and confrontational language", "https://www.neuronpedia.org/gemma-2-9b/31-gemmascope-res-16k/728"]
+    },
+    "blocks.39.hook_resid_post": {
+        "8497": ["explicit language or profanities", "https://www.neuronpedia.org/gemma-2-9b/39-gemmascope-res-16k/8497"],
+        "11708": ["explicit language and profanity", "https://www.neuronpedia.org/gemma-2-9b/39-gemmascope-res-16k/11708"]
+    },
+    "blocks.40.hook_resid_post": {
+        "5685": ["explicit sexual content and vulgar language", "https://www.neuronpedia.org/gemma-2-9b/40-gemmascope-res-16k/5685"]
+    },
+    "blocks.41.hook_resid_post": {
+        "1565": ["expletives and derogatory terms reflecting frustration or anger", "https://www.neuronpedia.org/gemma-2-9b/41-gemmascope-res-16k/1565"]
+    }
+}
