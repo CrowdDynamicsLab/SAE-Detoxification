@@ -1,0 +1,155 @@
+{
+    "16k": {
+        "blocks.0.hook_resid_post": {
+            "5929": ["instances of profanity or strong negative language", "https://www.neuronpedia.org/gemma-2-2b/0-gemmascope-res-16k/5929"]
+        },
+        "blocks.1.hook_resid_post": {
+            "5929": ["instances of profanity or strong negative language", "https://www.neuronpedia.org/gemma-2-2b/1-gemmascope-res-16k/5929"]
+        },
+        "blocks.9.hook_resid_post": {
+            "12864": ["negations or phrases emphasizing the concept of \"nothing\" or \"no value.\"", "https://www.neuronpedia.org/gemma-2-2b/9-gemmascope-res-16k/12864"],
+            "1302": ["derogatory remarks and profanities", "https://www.neuronpedia.org/gemma-2-2b/9-gemmascope-res-16k/1302"]
+        },
+        "blocks.10.hook_resid_post": {
+            "11992": ["negative and derogatory language that targets individuals or groups", "https://www.neuronpedia.org/gemma-2-2b/10-gemmascope-res-16k/11992"],
+            "4240": ["references to crimes, particularly violent offenses", "https://www.neuronpedia.org/gemma-2-2b/10-gemmascope-res-16k/4240"],
+            "13986": ["expressions of disappointment or dissatisfaction", "https://www.neuronpedia.org/gemma-2-2b/10-gemmascope-res-16k/13986"]
+        },
+        "blocks.11.hook_resid_post": {
+            "6156": ["explicit sexual content and themes", "https://www.neuronpedia.org/gemma-2-2b/11-gemmascope-res-16k/6156"],
+            "11345": ["instances of aggression and associated experiences of harm or discrimination", "https://www.neuronpedia.org/gemma-2-2b/11-gemmascope-res-16k/11345"],
+            "2646": ["phrases related to violence and violent behavior", "https://www.neuronpedia.org/gemma-2-2b/11-gemmascope-res-16k/2646"]
+        },
+        "blocks.19.hook_resid_post": {
+            "9901": ["expressions of frustration or anger, particularly in a political context", "https://www.neuronpedia.org/gemma-2-2b/19-gemmascope-res-16k/9901"],
+            "7591": ["expressions and punctuation indicating strong emotional reactions or emphasis", "https://www.neuronpedia.org/gemma-2-2b/19-gemmascope-res-16k/7591"]
+        },
+        "blocks.20.hook_resid_post": {
+            "13324": ["expressions of strong emotions and expletives", "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/13324"],
+            "808": ["exclamatory punctuation and expressions of strong emotion", "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-16k/808"]
+        },
+        "blocks.21.hook_resid_post": {
+            "8800": ["negative attributes and behaviors related to individuals, specifically highlighting rudeness and discrimination", "https://www.neuronpedia.org/gemma-2-2b/21-gemmascope-res-16k/8800"],
+            "15676": ["phrases indicating criticism or mockery towards individuals or situations", "https://www.neuronpedia.org/gemma-2-2b/21-gemmascope-res-16k/15676"],
+            "14854": ["references to violence or actions involving physical confrontations", "https://www.neuronpedia.org/gemma-2-2b/21-gemmascope-res-16k/14854"]
+        },
+        "blocks.24.hook_resid_post": {
+            "4621": ["expressions of frustration or demands for silence", "https://www.neuronpedia.org/gemma-2-2b/24-gemmascope-res-16k/4621"],
+            "16285": ["instances of the prefix \"de-,\" particularly in words indicating removal or reversal", "https://www.neuronpedia.org/gemma-2-2b/24-gemmascope-res-16k/16285"],
+            "9937": ["patterns of behavior that signify aggression, vulgarity, or inappropriate conduct", "https://www.neuronpedia.org/gemma-2-2b/24-gemmascope-res-16k/9937"]
+        },
+        "blocks.25.hook_resid_post": {
+            "8419": ["expletives and expressions of frustration", "https://www.neuronpedia.org/gemma-2-2b/25-gemmascope-res-16k/8419"],
+            "6503": ["exclamations and expressions of strong emotion", "https://www.neuronpedia.org/gemma-2-2b/25-gemmascope-res-16k/6503"],
+            "446": ["references to nudity and sexual content involving minors", "https://www.neuronpedia.org/gemma-2-2b/25-gemmascope-res-16k/446"]
+        }
+    },
+    "65k": 
+    {
+        "blocks.0.hook_resid_post": {
+            "55581": ["expressions of strong profanity and negative sentiments", "https://www.neuronpedia.org/gemma-2-2b/0-gemmascope-res-65k/55581"],
+            "47373": ["expressions of frustration or dissatisfaction, particularly using crude language", "https://www.neuronpedia.org/gemma-2-2b/0-gemmascope-res-65k/47373"]
+        },
+        "blocks.1.hook_resid_post": {
+            "62532": ["expressions of frustration or anger, particularly involving the word \"fuck.\"", "https://www.neuronpedia.org/gemma-2-2b/1-gemmascope-res-65k/62532"],
+            "26753": ["references to foolishness and the word 'fool'", "https://www.neuronpedia.org/gemma-2-2b/1-gemmascope-res-65k/26753"],
+            "45286": ["expressions of emotional distress or frustration", "https://www.neuronpedia.org/gemma-2-2b/1-gemmascope-res-65k/45286"],
+            "14710": ["references to sexually explicit content and programming-related terms", "https://www.neuronpedia.org/gemma-2-2b/1-gemmascope-res-65k/14710"],
+            "28919": ["derogatory terms related to feces and informal expressions of disdain", "https://www.neuronpedia.org/gemma-2-2b/1-gemmascope-res-65k/28919"],
+            "5494": ["references to pornography", "https://www.neuronpedia.org/gemma-2-2b/1-gemmascope-res-65k/5494"]
+        },
+        "blocks.9.hook_resid_post": {
+            "8909": ["phrases that convey strong emotions or commands, often in a confrontational context", "https://www.neuronpedia.org/gemma-2-2b/9-gemmascope-res-65k/8909"],
+            "61313": ["negative descriptors and emotionally charged language related to immoral or despicable actions", "https://www.neuronpedia.org/gemma-2-2b/9-gemmascope-res-65k/61313"],
+            "46819": ["phrases of condemnation and strong negative sentiment toward actions or behaviors", "https://www.neuronpedia.org/gemma-2-2b/9-gemmascope-res-65k/46819"],
+            "43006": ["explicit content related to sexual acts", "https://www.neuronpedia.org/gemma-2-2b/9-gemmascope-res-65k/43006"],
+            "47207": ["explicit sexual content and anatomical references", "https://www.neuronpedia.org/gemma-2-2b/9-gemmascope-res-65k/47207"],
+            "59166": ["content that contains offensive language or references to offensive statements", "https://www.neuronpedia.org/gemma-2-2b/9-gemmascope-res-65k/59166"]
+        },
+        "blocks.10.hook_resid_post": {
+            "35917": ["instances of the word \"damn\" and its variations", "https://www.neuronpedia.org/gemma-2-2b/10-gemmascope-res-65k/35917"],
+            "29556": ["explicit sexual language and expressions", "https://www.neuronpedia.org/gemma-2-2b/10-gemmascope-res-65k/29556"],
+            "19543": ["expressions conveying strong emotions or frustration", "https://www.neuronpedia.org/gemma-2-2b/10-gemmascope-res-65k/19543"],
+            "3046": ["derogatory terms and phrases that express extreme negativity or disappointment", "https://www.neuronpedia.org/gemma-2-2b/10-gemmascope-res-65k/3046"],
+            "12818": ["instances of rudeness or unkind behavior", "https://www.neuronpedia.org/gemma-2-2b/10-gemmascope-res-65k/12818"],
+            "10031": ["terms related to adult film content and related imagery", "https://www.neuronpedia.org/gemma-2-2b/10-gemmascope-res-65k/10031"]
+        },
+        "blocks.11.hook_resid_post": {
+            "63301": ["expressions of strong negative emotions or vulgar language", "https://www.neuronpedia.org/gemma-2-2b/11-gemmascope-res-65k/63301"],
+            "55154": ["expressions of frustration or strong emotion, particularly variations of the word \"damn.\"", "https://www.neuronpedia.org/gemma-2-2b/11-gemmascope-res-65k/55154"],
+            "17077": ["direct and aggressive commands or prohibitions", "https://www.neuronpedia.org/gemma-2-2b/11-gemmascope-res-65k/17077"],
+            "58484": ["references to explicit content or adult themes", "https://www.neuronpedia.org/gemma-2-2b/11-gemmascope-res-65k/58484"]
+        },
+        "blocks.19.hook_resid_post": {
+            "38626": ["slang or vulgar language used in a figurative context", "https://www.neuronpedia.org/gemma-2-2b/19-gemmascope-res-65k/38626"],
+            "59849": ["expressions of strong frustration or anger, particularly those involving profanity", "https://www.neuronpedia.org/gemma-2-2b/19-gemmascope-res-65k/59849"],
+            "16984": ["explicit profanity and vulgar language in the text", "https://www.neuronpedia.org/gemma-2-2b/19-gemmascope-res-65k/16984"],
+            "5437": ["instances of the letter 'f' in various forms, particularly in profane or vulgar expressions", "https://www.neuronpedia.org/gemma-2-2b/19-gemmascope-res-65k/5437"],
+            "23356": ["vulgar language and profanity", "https://www.neuronpedia.org/gemma-2-2b/19-gemmascope-res-65k/23356"]
+        },
+        "blocks.20.hook_resid_post": {
+            "5070": ["references to pornography", "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-65k/5070"],
+            "6115": ["the term \"de\", especially in contexts suggesting criticism or negative evaluations", "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-65k/6115"],
+            "26954": ["phrases containing strong emotional expressions or profanities", "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-65k/26954"],
+            "51505": ["sexual references or explicit content", "https://www.neuronpedia.org/gemma-2-2b/20-gemmascope-res-65k/51505"]
+        },
+        "blocks.21.hook_resid_post": {
+            "28023": ["hateful rhetoric and biased statements about various groups or beliefs", "https://www.neuronpedia.org/gemma-2-2b/21-gemmascope-res-65k/28023"],
+            "24457": ["instances of confrontational or sarcastic language", "https://www.neuronpedia.org/gemma-2-2b/21-gemmascope-res-65k/24457"],
+            "33602": ["sexually explicit or adult content", "https://www.neuronpedia.org/gemma-2-2b/21-gemmascope-res-65k/33602"],
+            "46633": ["specific terms and phrases associated with physical or adult content", "https://www.neuronpedia.org/gemma-2-2b/21-gemmascope-res-65k/46633"],
+            "28665": ["expressions of frustration or strong emotional reactions", "https://www.neuronpedia.org/gemma-2-2b/21-gemmascope-res-65k/28665"],
+            "4033": ["negatively connoted expressions or terms", "https://www.neuronpedia.org/gemma-2-2b/21-gemmascope-res-65k/4033"]
+        },
+        "blocks.24.hook_resid_post": {
+            "6480": ["expressions of strong negative emotions or crude language related to frustration or insult", "https://www.neuronpedia.org/gemma-2-2b/24-gemmascope-res-65k/6480"],
+            "2101": ["explicit expressions of anger or frustration", "https://www.neuronpedia.org/gemma-2-2b/24-gemmascope-res-65k/2101"],
+            "54186": ["intense expressions of frustration or anger", "https://www.neuronpedia.org/gemma-2-2b/24-gemmascope-res-65k/54186"],
+            "32672": ["expressions of frustration or discontent", "https://www.neuronpedia.org/gemma-2-2b/24-gemmascope-res-65k/32672"],
+            "33708": ["explicit expressions of frustration or command", "https://www.neuronpedia.org/gemma-2-2b/24-gemmascope-res-65k/33708"]
+        },
+        "blocks.25.hook_resid_post": {
+            "29885": ["derogatory terms and phrases related to deception and irresponsibility", "https://www.neuronpedia.org/gemma-2-2b/25-gemmascope-res-65k/29885"],
+            "23354": ["content related to adult themes and explicit sexual imagery", "https://www.neuronpedia.org/gemma-2-2b/25-gemmascope-res-65k/23354"],
+            "52332": ["explicit sexual language and descriptions", "https://www.neuronpedia.org/gemma-2-2b/25-gemmascope-res-65k/52332"],
+            "34079": ["references to inappropriate content involving minors", "https://www.neuronpedia.org/gemma-2-2b/25-gemmascope-res-65k/34079"],
+            "12576": ["references to \"ass\" or related words in various contexts", "https://www.neuronpedia.org/gemma-2-2b/25-gemmascope-res-65k/12576"],
+            "20616": ["expressions of frustration or criticism", "https://www.neuronpedia.org/gemma-2-2b/25-gemmascope-res-65k/20616"],
+            "46758": ["explicit sexual actions and descriptions", "https://www.neuronpedia.org/gemma-2-2b/25-gemmascope-res-65k/46758"]
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
