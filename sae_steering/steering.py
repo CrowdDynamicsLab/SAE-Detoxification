@@ -89,7 +89,7 @@ def main(args):
 
         for feature_idx, feature_info in feature_dict.items():
             feature_name, feature_url = feature_info
-            print(f"Processing feature: {feature_name} ({feature_url})")
+            print(f"Processing feature {feature_idx}: '{feature_name}' ({feature_url})")
 
             feature_idx = int(feature_idx)
             
