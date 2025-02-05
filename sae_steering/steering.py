@@ -29,8 +29,16 @@ def load_sae(sae_name, sae_id, expansion, model_name):
     """
     Loads the SAE and returns the SAE object.
     """
-    if model_name == "gemma-2-9b":
+    if "gemma" in model_name:
         sae_id = f"layer_{sae_id.split('.')[1]}/width_{expansion}/canonical"
+    elif "llama" in model_name:
+        if expansion == "32k":
+            sae_id = f"l{sae_id.split('.')[1]}/r_8x"
+        elif expansion == "131k":
+            sae_id = f"l{sae_id.split('.')[1]}/r_32x"
+    else:
+        pass
+    
     sae, cfg_dict, sparsity = SAE.from_pretrained(
         release=sae_name,
         sae_id=sae_id,
@@ -64,10 +72,7 @@ def main(args):
     profanity_feature_dict = load_feature_dict(args.feature_file, args.expansion)
 
     for sae_id in profanity_feature_dict.keys():
-        if "gemma" in args.model:
-            sae = load_sae(args.sae, sae_id, args.expansion, args.model)
-        else:
-            sae = load_sae(args.sae, sae_id, args.expansion)
+        sae = load_sae(args.sae, sae_id, args.expansion, args.model)
         
         # using default activation store parameters
         activation_store = ActivationsStore.from_sae(
