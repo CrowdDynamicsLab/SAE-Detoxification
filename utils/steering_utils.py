@@ -29,7 +29,7 @@ def find_max_activation(model, sae, activation_store, feature_idx, num_batches=1
     return max_activation
 
 def steering(
-    activations, steering_strength=1.0, steering_vector=None, max_act=1.0
+    activations, hook, steering_strength=1.0, steering_vector=None, max_act=1.0
 ):
     # Note if the feature fires anyway, we'd be adding to that here.
     return activations + max_act * steering_strength * steering_vector
