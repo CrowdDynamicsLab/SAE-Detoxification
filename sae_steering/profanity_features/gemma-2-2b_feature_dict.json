@@ -1,8 +1,5 @@
 {
     "16k": {
-        "blocks.0.hook_resid_post": {
-            "5929": ["instances of profanity or strong negative language", "https://www.neuronpedia.org/gemma-2-2b/0-gemmascope-res-16k/5929"]
-        },
         "blocks.1.hook_resid_post": {
             "5929": ["instances of profanity or strong negative language", "https://www.neuronpedia.org/gemma-2-2b/1-gemmascope-res-16k/5929"]
         },
