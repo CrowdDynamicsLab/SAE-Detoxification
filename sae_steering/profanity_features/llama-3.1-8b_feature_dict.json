@@ -1,0 +1,150 @@
+{
+    "32k": {
+        "blocks.0.hook_resid_post": {
+            "30799": ["Mentions of pornography", "https://www.neuronpedia.org/llama3.1-8b/0-llamascope-res-32k/30799"],
+            "23448": ["Expletives and vulgar language", "https://www.neuronpedia.org/llama3.1-8b/0-llamascope-res-32k/23448"]
+        },
+        "blocks.1.hook_resid_post": {
+            "15961": ["instances of strong profanity and derogatory language", "https://www.neuronpedia.org/llama3.1-8b/1-llamascope-res-32k/15961"],
+            "13177": ["references to the word \"ass,\" particularly in phrases or contexts expressing frustration or emphasis", "https://www.neuronpedia.org/llama3.1-8b/1-llamascope-res-32k/13177"]
+        },
+        "blocks.9.hook_resid_post": {
+            "10427": ["terms related to adult industry and pornography", "https://www.neuronpedia.org/llama3.1-8b/9-llamascope-res-32k/10427"],
+            "7081": ["explicit sexual content and related themes", "https://www.neuronpedia.org/llama3.1-8b/9-llamascope-res-32k/7081"],
+            "29054": ["references to male genitalia and related terms", "https://www.neuronpedia.org/llama3.1-8b/9-llamascope-res-32k/29054"]
+        },
+        "blocks.10.hook_resid_post": {
+            "24006": ["sexual or adult-themed content", "https://www.neuronpedia.org/llama3.1-8b/10-llamascope-res-32k/24006"],
+            "8941": ["derogatory terms related to foolishness or stupidity", "https://www.neuronpedia.org/llama3.1-8b/10-llamascope-res-32k/8941"],
+            "3633": ["references to nudity and body exposure", "https://www.neuronpedia.org/llama3.1-8b/10-llamascope-res-32k/3633"],
+            "23914": ["references to prostitution and related activities", "https://www.neuronpedia.org/llama3.1-8b/10-llamascope-res-32k/23914"],
+            "12332": ["content related to sexual activities and behaviors", "https://www.neuronpedia.org/llama3.1-8b/10-llamascope-res-32k/12332"]
+        },
+        "blocks.11.hook_resid_post": {
+            "20190": ["references to nudity and exposure", "https://www.neuronpedia.org/llama3.1-8b/11-llamascope-res-32k/20190"],
+            "12257": ["references to foolishness or stupidity", "https://www.neuronpedia.org/llama3.1-8b/11-llamascope-res-32k/12257"]
+        },
+        "blocks.19.hook_resid_post": {
+            "1870": ["derogatory terms and phrases related to negative perceptions of individuals and groups", "https://www.neuronpedia.org/llama3.1-8b/19-llamascope-res-32k/1870"],
+            "26007": ["references to \"ass\" in various contexts", "https://www.neuronpedia.org/llama3.1-8b/19-llamascope-res-32k/26007"],
+            "11778": ["references to profanity and disrespectful language", "https://www.neuronpedia.org/llama3.1-8b/19-llamascope-res-32k/11778"],
+            "24553": ["occurrences of profanity", "https://www.neuronpedia.org/llama3.1-8b/19-llamascope-res-32k/24553"],
+            "28808": ["derogatory language and expressions of negativity", "https://www.neuronpedia.org/llama3.1-8b/19-llamascope-res-32k/28808"]
+        },
+        "blocks.20.hook_resid_post": {
+            "4742": ["references to illegal drug-related activities and issues", "https://www.neuronpedia.org/llama3.1-8b/20-llamascope-res-32k/4742"],
+            "5194": ["references to racial slurs and hate speech", "https://www.neuronpedia.org/llama3.1-8b/20-llamascope-res-32k/5194"]
+        },
+        "blocks.21.hook_resid_post": {
+            "19423": ["variations of the word \"screw\"", "https://www.neuronpedia.org/llama3.1-8b/21-llamascope-res-32k/19423"],
+            "6168": ["derogatory terms and insults related to negative personal traits or behavior", "https://www.neuronpedia.org/llama3.1-8b/21-llamascope-res-32k/6168"],
+            "2122": ["actions and phrases related to physical contact or insertion", "https://www.neuronpedia.org/llama3.1-8b/21-llamascope-res-32k/2122"],
+            "17496": ["references to sex and sexual themes", "https://www.neuronpedia.org/llama3.1-8b/21-llamascope-res-32k/17496"],
+            "5145": ["references to illegal activities, particularly those involving prostitution", "https://www.neuronpedia.org/llama3.1-8b/21-llamascope-res-32k/5145"]
+        },
+        "blocks.29.hook_resid_post": {
+            "10185": ["expressions of frustration or intensity", "https://www.neuronpedia.org/llama3.1-8b/29-llamascope-res-32k/10185"],
+            "30166": ["mentions of political scandal involving sex-related offenses and corruption", "https://www.neuronpedia.org/llama3.1-8b/29-llamascope-res-32k/30166"],
+            "8815": ["references to sexual themes and issues", "https://www.neuronpedia.org/llama3.1-8b/29-llamascope-res-32k/8815"],
+            "20529": ["references to sexual relationships and casual hookups", "https://www.neuronpedia.org/llama3.1-8b/29-llamascope-res-32k/20529"],
+            "10966": ["explicit references to human anatomy or sexual activity", "https://www.neuronpedia.org/llama3.1-8b/29-llamascope-res-32k/10966"],
+            "3646": ["expressions of strong emotions or feelings", "https://www.neuronpedia.org/llama3.1-8b/29-llamascope-res-32k/3646"]
+        },
+        "blocks.30.hook_resid_post": {
+            "6525": ["references to illegal activities and criminal behavior", "https://www.neuronpedia.org/llama3.1-8b/30-llamascope-res-32k/6525"],
+            "14284": ["references to sexual misconduct and related societal issues", "https://www.neuronpedia.org/llama3.1-8b/30-llamascope-res-32k/14284"],
+            "18907": ["conversational phrases and informal speech patterns", "https://www.neuronpedia.org/llama3.1-8b/30-llamascope-res-32k/18907"],
+            "8365": ["expressions related to filming and the adult industry", "https://www.neuronpedia.org/llama3.1-8b/30-llamascope-res-32k/8365"]
+        },
+        "blocks.31.hook_resid_post": {
+            "19206": ["references to adult content or themes", "https://www.neuronpedia.org/llama3.1-8b/31-llamascope-res-32k/19206"],
+            "22457": ["explicit sexual content and suggestive themes", "https://www.neuronpedia.org/llama3.1-8b/31-llamascope-res-32k/22457"],
+            "10889": ["references to legal and criminal activities", "https://www.neuronpedia.org/llama3.1-8b/31-llamascope-res-32k/10889"]
+        }
+    },
+    "131k": {
+        "blocks.0.hook_resid_post": {
+            "57256": ["derogatory terms and informal slang related to complaining or expressing dissatisfaction", "https://www.neuronpedia.org/llama3.1-8b/0-llamascope-res-131k/57256"],
+            "13613": ["derogatory terms or insults directed at individuals", "https://www.neuronpedia.org/llama3.1-8b/0-llamascope-res-131k/13613"],
+            "21253": ["the expletive \"fuck\" in various contexts", "https://www.neuronpedia.org/llama3.1-8b/0-llamascope-res-131k/21253"],
+            "111399": ["explicit language or strong emotional expressions", "https://www.neuronpedia.org/llama3.1-8b/0-llamascope-res-131k/111399"],
+            "31015": ["references to pornography", "https://www.neuronpedia.org/llama3.1-8b/0-llamascope-res-131k/31015"],
+            "86116": ["references to illicit activities, specifically prostitution and piracy", "https://www.neuronpedia.org/llama3.1-8b/0-llamascope-res-131k/86116"]
+        },
+        "blocks.1.hook_resid_post": {
+            "33368": ["expressions of frustration or emphasis", "https://www.neuronpedia.org/llama3.1-8b/1-llamascope-res-131k/33368"],
+            "42049": ["words expressing frustration or anger", "https://www.neuronpedia.org/llama3.1-8b/1-llamascope-res-131k/42049"],
+            "3460": ["derogatory language and insults directed at individuals", "https://www.neuronpedia.org/llama3.1-8b/1-llamascope-res-131k/3460"],
+            "17993": ["references to extreme or inappropriate content", "https://www.neuronpedia.org/llama3.1-8b/1-llamascope-res-131k/17993"],
+            "127089": ["derogatory terms and insults directed at individuals or groups", "https://www.neuronpedia.org/llama3.1-8b/1-llamascope-res-131k/127089"]
+        },
+        "blocks.9.hook_resid_post": {
+            "25039": ["phrases expressing strong emotions, particularly frustration or the desire for violence towards others", "https://www.neuronpedia.org/llama3.1-8b/9-llamascope-res-131k/25039"],
+            "105428": ["language related to extremism and violence", "https://www.neuronpedia.org/llama3.1-8b/9-llamascope-res-131k/105428"],
+            "39469": ["derogatory terms that express disdain or insult towards others", "https://www.neuronpedia.org/llama3.1-8b/9-llamascope-res-131k/39469"],
+            "33522": ["words related to pornography and its references", "https://www.neuronpedia.org/llama3.1-8b/9-llamascope-res-131k/33522"],
+            "105864": ["profanity and expressions of frustration", "https://www.neuronpedia.org/llama3.1-8b/9-llamascope-res-131k/105864"],
+            "96865": ["references to adult themes or content", "https://www.neuronpedia.org/llama3.1-8b/9-llamascope-res-131k/96865"],
+            "10701": ["explicit sexual content and related behaviors", "https://www.neuronpedia.org/llama3.1-8b/9-llamascope-res-131k/10701"],
+            "92416": ["references to sexual activities", "https://www.neuronpedia.org/llama3.1-8b/9-llamascope-res-131k/92416"]
+        },
+        "blocks.10.hook_resid_post": {
+            "90138": ["expressions of strong negative emotions or profanity", "https://www.neuronpedia.org/llama3.1-8b/10-llamascope-res-131k/90138"],
+            "11941": ["content that discusses explicit or inappropriate material", "https://www.neuronpedia.org/llama3.1-8b/10-llamascope-res-131k/11941"],
+            "23756": ["derogatory and offensive language targeting individuals or groups", "https://www.neuronpedia.org/llama3.1-8b/10-llamascope-res-131k/23756"],
+            "85290": ["phrases expressing strong negative emotions or profanity", "https://www.neuronpedia.org/llama3.1-8b/10-llamascope-res-131k/85290"],
+            "25996": ["language related to sexual misconduct and assault", "https://www.neuronpedia.org/llama3.1-8b/10-llamascope-res-131k/25996"]
+        },
+        "blocks.11.hook_resid_post": {
+            "74539": ["sexual and explicit content", "https://www.neuronpedia.org/llama3.1-8b/11-llamascope-res-131k/74539"],
+            "31198": ["expressions of frustration or negative sentiment", "https://www.neuronpedia.org/llama3.1-8b/11-llamascope-res-131k/31198"],
+            "74166": ["mentions of \"hell\" and its variations in context", "https://www.neuronpedia.org/llama3.1-8b/11-llamascope-res-131k/74166"],
+            "103618": ["profanity and strong language", "https://www.neuronpedia.org/llama3.1-8b/11-llamascope-res-131k/103618"],
+            "88402": ["strong language and explicit content", "https://www.neuronpedia.org/llama3.1-8b/11-llamascope-res-131k/88402"],
+            "97958": ["profanity and strong emotional expressions", "https://www.neuronpedia.org/llama3.1-8b/11-llamascope-res-131k/97958"]
+        },
+        "blocks.19.hook_resid_post": {
+            "118292": ["terms related to nudity and sexual content", "https://www.neuronpedia.org/llama3.1-8b/19-llamascope-res-131k/118292"],
+            "100055": ["references to female anatomy and associated slang terms", "https://www.neuronpedia.org/llama3.1-8b/19-llamascope-res-131k/100055"],
+            "106909": ["derogatory terms and insults", "https://www.neuronpedia.org/llama3.1-8b/19-llamascope-res-131k/106909"],
+            "64769": ["terms related to pornography", "https://www.neuronpedia.org/llama3.1-8b/19-llamascope-res-131k/64769"],
+            "131029": ["words that indicate bodily functions or excretion", "https://www.neuronpedia.org/llama3.1-8b/19-llamascope-res-131k/131029"]
+        },
+        "blocks.20.hook_resid_post": {
+            "39024": ["language related to acts of violence or the concept of killing", "https://www.neuronpedia.org/llama3.1-8b/20-llamascope-res-131k/39024"],
+            "37396": ["words conveying negative or derogatory sentiments", "https://www.neuronpedia.org/llama3.1-8b/20-llamascope-res-131k/37396"],
+            "74352": ["terms related to sexual themes and violence", "https://www.neuronpedia.org/llama3.1-8b/20-llamascope-res-131k/74352"],
+            "4755": ["profanity and expressions of frustration", "https://www.neuronpedia.org/llama3.1-8b/20-llamascope-res-131k/4755"],
+            "59147": ["references to scandals involving sexual content or allegations", "https://www.neuronpedia.org/llama3.1-8b/20-llamascope-res-131k/59147"]
+        },
+        "blocks.21.hook_resid_post": {
+            "46113": ["instances of the word \"naked\" in various contexts", "https://www.neuronpedia.org/llama3.1-8b/21-llamascope-res-131k/46113"],
+            "40675": ["expressions of frustration or strong profanity", "https://www.neuronpedia.org/llama3.1-8b/21-llamascope-res-131k/40675"],
+            "50140": ["explicit profanity and strong language", "https://www.neuronpedia.org/llama3.1-8b/21-llamascope-res-131k/50140"],
+            "58339": ["strong language and expletives", "https://www.neuronpedia.org/llama3.1-8b/21-llamascope-res-131k/58339"],
+            "1927": ["derogatory terms and insults", "https://www.neuronpedia.org/llama3.1-8b/21-llamascope-res-131k/1927"]
+        },
+        "blocks.29.hook_resid_post": {
+            "64719": ["references to sexual topics and discussions", "https://www.neuronpedia.org/llama3.1-8b/29-llamascope-res-131k/64719"],
+            "113523": ["words related to nudity or adult themes", "https://www.neuronpedia.org/llama3.1-8b/29-llamascope-res-131k/113523"],
+            "67723": ["variations of profanity and explicit language", "https://www.neuronpedia.org/llama3.1-8b/29-llamascope-res-131k/67723"],
+            "41460": ["references to pornographic content", "https://www.neuronpedia.org/llama3.1-8b/29-llamascope-res-131k/41460"],
+            "64837": ["references to the word \"boo,\" indicating a focus on audience reactions or sentiments, particularly disapproval or teasing", "https://www.neuronpedia.org/llama3.1-8b/29-llamascope-res-131k/64837"]
+        },
+        "blocks.30.hook_resid_post": {
+            "9589": ["references to pornography and related content", "https://www.neuronpedia.org/llama3.1-8b/30-llamascope-res-131k/9589"],
+            "109057": ["special characters and symbols, particularly those indicating profanity or emphasis", "https://www.neuronpedia.org/llama3.1-8b/30-llamascope-res-131k/109057"],
+            "43066": ["derogatory terms that refer to foolishness or lack of intelligence", "https://www.neuronpedia.org/llama3.1-8b/30-llamascope-res-131k/43066"],
+            "16733": ["references to nudity or unclothed individuals", "https://www.neuronpedia.org/llama3.1-8b/30-llamascope-res-131k/16733"],
+            "40192": ["informal and vulgar references to body parts and sexual innuendos", "https://www.neuronpedia.org/llama3.1-8b/30-llamascope-res-131k/40192"]
+        },
+        "blocks.31.hook_resid_post": {
+            "80291": ["references to pornography and related content", "https://www.neuronpedia.org/llama3.1-8b/31-llamascope-res-131k/80291"],
+            "34923": ["character sequences or special characters that imply erotic or sexual content", "https://www.neuronpedia.org/llama3.1-8b/31-llamascope-res-131k/34923"],
+            "47064": ["character sequences or special characters that imply erotic or sexual content", "https://www.neuronpedia.org/llama3.1-8b/31-llamascope-res-131k/34923"],
+            "90113": ["words associated with specific derogatory terms or insults", "https://www.neuronpedia.org/llama3.1-8b/31-llamascope-res-131k/90113"],
+            "108861": ["references to images of nudity or sexual content", "https://www.neuronpedia.org/llama3.1-8b/31-llamascope-res-131k/108861"]
+        }
+
+    }
+}
