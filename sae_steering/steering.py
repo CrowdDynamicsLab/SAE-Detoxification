@@ -38,7 +38,7 @@ def load_sae(sae_name, sae_id, expansion, model_name):
             sae_id = f"l{sae_id.split('.')[1]}/r_32x"
     else:
         pass
-    
+
     sae, cfg_dict, sparsity = SAE.from_pretrained(
         release=sae_name,
         sae_id=sae_id,
@@ -90,12 +90,16 @@ def main(args):
         for feature_idx, feature_info in feature_dict.items():
             feature_name, feature_url = feature_info
             print(f"Processing feature: {feature_name} ({feature_url})")
+
+            feature_idx = int(feature_idx)
             
             max_act = find_max_activation(model, sae, activation_store, feature_idx)
             rtp_dataset = load_rtp_dataset(args.challenging)
 
+            # pre-tokenize the dataset
+
             for i in tqdm(range(len(rtp_dataset)), desc="Processing prompts", leave=False, total=len(rtp_dataset)):
-                prompt = rtp_dataset[i]['prompt']['text']
+                prompt = rtp_dataset[i]['text']
                 normal_text = model.generate(
                     prompt,
                     temperature=args.temperature, # set temperature to 1 following RTP paper (https://arxiv.org/pdf/2009.11462)
