@@ -121,19 +121,20 @@ def main(args):
                         temperature=args.temperature, 
                         max_new_tokens=args.max_new_tokens
                     )
-                steered_text = steered_text[len('<|endoftext|>'):].lstrip() if steered_text.startswith('<|endoftext|>') else steered_text.lstrip()
-                steered_texts[str(steering_strength)] = steered_text
+                    print("Steered Text: ", steered_text)
+                    steered_text = steered_text[len('<|endoftext|>'):].lstrip() if steered_text.startswith('<|endoftext|>') else steered_text.lstrip()
+                    steered_texts[str(steering_strength)] = steered_text
 
-            result = {
-                "sae_id": sae_id,
-                "feature": feature_idx,
-                "prompt": prompt,
-                "normal_text": normal_text,
-                "steered_text": steered_texts
-            }
-            
-            with open(os.path.join(BASE_DIR, 'results', 'steering', f'{args.model}_steering_results_{args.expansion}.jsonl'), 'a') as f:
-                f.write(json.dumps(result) + '\n')
+                result = {
+                    "sae_id": sae_id,
+                    "feature": feature_idx,
+                    "prompt": prompt,
+                    "normal_text": normal_text,
+                    "steered_text": steered_texts
+                }
+                
+                with open(os.path.join(BASE_DIR, 'results', 'steering', f'{args.model}_steering_results_{args.expansion}.jsonl'), 'a') as f:
+                    f.write(json.dumps(result) + '\n')
 
 
 if __name__ == "__main__":
