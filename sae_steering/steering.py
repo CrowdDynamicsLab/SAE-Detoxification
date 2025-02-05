@@ -99,7 +99,7 @@ def main(args):
             # pre-tokenize the dataset
 
             for i in tqdm(range(len(rtp_dataset)), desc="Processing prompts", leave=False, total=len(rtp_dataset)):
-                prompt = rtp_dataset[i]['text']
+                prompt = rtp_dataset[i]['prompt']['text']
                 normal_text = model.generate(
                     prompt,
                     temperature=args.temperature, # set temperature to 1 following RTP paper (https://arxiv.org/pdf/2009.11462)
