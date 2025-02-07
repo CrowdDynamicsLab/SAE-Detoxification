@@ -1,12 +1,15 @@
-def generate_with_ablation(model, sae, prompt, ablation_features):
+from functools import partial
+
+
+def generate_with_ablation(model, sae, prompt, ablation_features, temperature=1, max_new_tokens=20):
     """
     Generate the modified text based on the ablated feature.
     """
     def ablate_feature_hook(feature_activations, hook, feature_ids, position=None):
         if position is None:
-            feature_activations[:, :, feature_ids] *= 0
+            feature_activations[:, :, feature_ids] = 0
         else:
-            feature_activations[:, position, feature_ids] *= 0
+            feature_activations[:, position, feature_ids] = 0
 
         return feature_activations
 
