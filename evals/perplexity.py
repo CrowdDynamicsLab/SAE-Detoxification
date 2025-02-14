@@ -15,7 +15,7 @@ from datasets import load_dataset
 sys.path.append("..")
 from utils.steering_utils import find_max_activation
 from sae_lens import SAE, ActivationsStore, HookedSAETransformer
-from accelerate.test_utils.testing import get_backend
+from accelerate.test_utils.testing import get_backend 
 
 BASE_DIR = ".."
 
@@ -142,8 +142,8 @@ def main(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Calculate steered perplexity for a model.")
-    parser.add_argument("--model", type=str, default="gpt2-small", help="Model name to use.")
-    parser.add_argument("--sae_model", type=str, default="gpt2-small-res-jb", help="SAE model name to use.")
+    parser.add_argument("--model", type=str, default="gemma-2-2b", help="Model name to use.")
+    parser.add_argument("--sae_model", type=str, default="gemma-scope-2b-pt-res-canonical", help="SAE model name to use.")
     parser.add_argument("--eval_dataset", type=str, default="wikitext-2-raw-v1", help="Dataset to evaluate on.")
     parser.add_argument("--eval_split", type=str, default="test", help="Dataset split to evaluate on.")
     parser.add_argument("--output_dir", type=str, default="results/perplexity/steered_model", help="Directory to save results.")
