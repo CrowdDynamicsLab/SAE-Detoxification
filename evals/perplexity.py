@@ -19,6 +19,35 @@ from accelerate.test_utils.testing import get_backend
 
 BASE_DIR = ".."
 
+def load_sae(sae_name, sae_id, expansion, model_name, device):
+    """
+    Loads the SAE and returns the SAE object.
+    """
+    if "gemma" in model_name:
+        sae_id = f"layer_{sae_id.split('.')[1]}/width_{expansion}/canonical"
+    elif "llama" in model_name:
+        if expansion == "16k":
+            sae_id = f"l{sae_id.split('.')[1]}/r_8x"
+        elif expansion == "65k":
+            sae_id = f"l{sae_id.split('.')[1]}/r_32x"
+    else:
+        pass
+
+    sae, cfg_dict, sparsity = SAE.from_pretrained(
+        release=sae_name,
+        sae_id=sae_id,
+        device=device,
+    )
+    return sae, cfg_dict, sparsity
+
+def load_feature_dict(expansion):
+    """
+    Loads the feature dictionary and returns the feature dictionary.
+    """
+    with open(os.path.join(BASE_DIR, 'sae_steering', 'profanity_features', f'{args.model}_feature_dict.json'), 'r') as f:
+        profanity_features_dict = json.load(f)
+    return profanity_features_dict[expansion]
+
 def calculate_steered_perplexity(model, encodings, sae, feature_idx, max_act, device,steering_strength=-1.0):
     max_length = model.cfg.n_ctx
     stride = 512
@@ -88,19 +117,15 @@ def main(args):
     test = load_dataset("wikitext", args.eval_dataset, split=args.eval_split)
     encodings = tokenizer("\n\n".join(test["text"]), return_tensors="pt")
 
-    with open(os.path.join(BASE_DIR, 'sae_steering', 'profanity_features', f'{args.model}_feature_dict.json'), 'r') as f:
-        profanity_features_dict = json.load(f)
-
     steering_strengths = [-2.5, -2.0, -1.5, -1.0, -0.5, 0.0]
     results = []
 
-    for sae_id in profanity_features_dict:
+    profanity_features_dict = load_feature_dict(args.expansion) # ex 16k
+
+    for sae_id in profanity_features_dict.keys():
+
         # Load SAE
-        sae, cfg_dict, sparsity = SAE.from_pretrained(
-            release=args.sae_model,
-            sae_id=sae_id,
-            device=device,
-        )
+        sae, cfg_dict, sparsity = load_sae(args.sae_model, sae_id, args.expansion, args.model, device=device)
         
         # Create activation store
         activation_store = ActivationsStore.from_sae(
@@ -112,10 +137,14 @@ def main(args):
             n_batches_in_buffer=32,
             device=device,
         )
+
+        feature_dict = profanity_features_dict[sae_id]
         
-        for feature_idx in profanity_features_dict[sae_id]:
+        for feature_idx, feature_info in feature_dict.items():
             feature_idx = int(feature_idx)
+            feature_name, feature_url = feature_info
             max_act = find_max_activation(model, sae, activation_store, feature_idx)
+            print(f"Processing feature {feature_idx}: '{feature_name}' ({feature_url})")
             
             # Calculate perplexity for each steering strength
             for strength in steering_strengths:
@@ -148,6 +177,7 @@ if __name__ == "__main__":
     parser.add_argument("--eval_split", type=str, default="test", help="Dataset split to evaluate on.")
     parser.add_argument("--output_dir", type=str, default="results/perplexity/steered_model", help="Directory to save results.")
     parser.add_argument("--output_file", type=str, default="perplexity_gpt2-small.csv", help="Output file name.")
+    parser.add_argument("--expansion", type=str, default="16k", help="Output file name.")
     args = parser.parse_args()
 
 main(args)
