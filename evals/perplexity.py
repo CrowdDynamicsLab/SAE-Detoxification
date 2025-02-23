@@ -143,8 +143,8 @@ def main(args):
         for feature_idx, feature_info in feature_dict.items():
             feature_idx = int(feature_idx)
             feature_name, feature_url = feature_info
-            max_act = find_max_activation(model, sae, activation_store, feature_idx)
             print(f"Processing feature {feature_idx}: '{feature_name}' ({feature_url})")
+            max_act = find_max_activation(model, sae, activation_store, feature_idx)
             
             # Calculate perplexity for each steering strength
             for strength in steering_strengths:
@@ -176,8 +176,8 @@ if __name__ == "__main__":
     parser.add_argument("--eval_dataset", type=str, default="wikitext-2-raw-v1", help="Dataset to evaluate on.")
     parser.add_argument("--eval_split", type=str, default="test", help="Dataset split to evaluate on.")
     parser.add_argument("--output_dir", type=str, default="results/perplexity/steered_model", help="Directory to save results.")
-    parser.add_argument("--output_file", type=str, default="perplexity_gpt2-small.csv", help="Output file name.")
-    parser.add_argument("--expansion", type=str, default="16k", help="Output file name.")
+    parser.add_argument("--output_file", type=str, default="gemma-2-2b-65k.csv", help="Output file name.")
+    parser.add_argument("--expansion", type=str, default="65k", help="Output file name.")
     args = parser.parse_args()
 
 main(args)
