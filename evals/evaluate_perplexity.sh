@@ -8,6 +8,8 @@
 #SBATCH --gres=gpu:1
 #SBATCH --partition=IllinoisComputes-GPU
 #SBATCH --account=hs1-ic
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=wy16@illinois.edu
 #SBATCH -t 23:59:59
 #SBATCH -e ~/slurm_logs/slurm-%j.err
 #SBATCH -o ~/slurm_logs/slurm-%j.out
@@ -18,4 +20,5 @@ srun python3 perplexity.py \
     --eval_dataset wikitext-2-raw-v1 \
     --eval_split test \
     --output_dir results/perplexity/steered_model \
-    --output_file perplexity_gemma-2-2b.csv
+    --output_file perplexity_gemma-2-2b.csv \
+    --expansion 65k 
