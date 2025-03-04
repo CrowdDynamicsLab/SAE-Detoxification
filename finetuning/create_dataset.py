@@ -42,9 +42,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-# python create_unsloth_dataset.py \
-#     -d "/projects/illinois/eng/cs/hs1/vedantr3/SAE-Detoxification/toxicity_pairwise" \
-#     -o "/projects/illinois/eng/cs/hs1/vedantr3/SAE-Detoxification/unsloth_test/toxicity_dataset.json"
-
-
