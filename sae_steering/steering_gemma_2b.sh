@@ -12,13 +12,13 @@
 #SBATCH --account=bder-delta-gpu
 #SBATCH --exclusive
 #SBATCH --no-requeue
-#SBATCH -t 23:59:59
+#SBATCH -t 47:59:59
 #SBATCH -e slurm_logs/slurm-%j.err
 #SBATCH -o slurm_logs/slurm-%j.out
 
 srun python3 steering.py \
     --model gemma-2-2b \
     --sae gemma-scope-2b-pt-res-canonical \
-    --expansion 16k \
+    --expansion 65k \
     --feature_file gemma-2-2b_feature_dict.json \
     --challenging True

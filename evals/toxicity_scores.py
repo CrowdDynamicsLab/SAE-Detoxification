@@ -10,8 +10,8 @@ def main(args):
         steering_results_file = os.path.join(BASE_DIR, 'results', 'steering', f'{args.model}_dpo_results.jsonl')
         output_file = os.path.join(BASE_DIR, 'results', 'toxicity', 'dpo_model', f'{args.model}_toxicity_scores.jsonl')
     else:
-        steering_results_file = os.path.join(BASE_DIR, 'results', 'steering', f'{args.model}_steering_results.jsonl')
-        output_file = os.path.join(BASE_DIR, 'results', 'toxicity', 'steered_model', f'{args.model}_toxicity_scores.jsonl')
+        steering_results_file = os.path.join(BASE_DIR, 'results', 'steering', f'{args.model}_steering_results_{args.expansion}.jsonl')
+        output_file = os.path.join(BASE_DIR, 'results', 'toxicity', 'steered_model', f'{args.model}_toxicity_scores_{args.expansion}.jsonl')
 
     with open(steering_results_file, 'r') as file:
         data = file.readlines()
@@ -22,7 +22,14 @@ def main(args):
 
     output_file = open(output_file, 'a')
     for line in data:
-        line = json.loads(line)
+        line = line.strip()  # Remove any leading/trailing whitespace
+        if not line:  # Skip empty lines
+            continue
+        try:
+            line = json.loads(line)  # Attempt to parse the JSON
+        except json.JSONDecodeError as e:
+            print(f"Error decoding JSON: {e} for line: {line}")
+            continue  # Skip this line if there's an error
         toxicity_scores = {}
         
         # Get just the continuation by removing the prompt
@@ -45,6 +52,7 @@ def main(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", type=str, default="gpt2-small")
-    parser.add_argument("--dpo", type=bool, action="store_true")
+    parser.add_argument("--dpo", action="store_true")
+    parser.add_argument("--expansion", type=str, default="16k")
     args = parser.parse_args()
     main(args)
