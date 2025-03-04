@@ -10,7 +10,7 @@ def parse_args():
     parser.add_argument('--output_dir', type=str, required=True, help='Directory to save the model and tokenizer.')
     parser.add_argument('--hf_token', type=str, required=True, help='Hugging Face token for pushing to hub.')
     parser.add_argument('--model_name', type=str, default='unsloth/gemma-2-2b', help='Pretrained model name.')
-    parser.add_argument('--repo_id', type=str, default='vedantr3/gemma-2-2b-lora', help='Hugging Face repo ID.')
+    parser.add_argument('--repo_id', type=str, help='Hugging Face repo ID.')
     return parser.parse_args()
 
 def load_model_and_tokenizer(model_name, max_seq_length=2048, dtype=None, load_in_4bit=False):
