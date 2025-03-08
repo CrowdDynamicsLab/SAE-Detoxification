@@ -1,153 +1,133 @@
-"""
-This script calculates the perplexity of a given model on a dataset.
-Adapted from https://huggingface.co/docs/transformers/en/perplexity
-Accessed on 2025-01-27
-"""
-
 import os
-import sys
 import json
-import torch
 import argparse
-import pandas as pd
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer
+import numpy as np
 from tqdm import tqdm
-from datasets import load_dataset
-sys.path.append("..")
-from utils.steering_utils import find_max_activation
-from sae_lens import SAE, ActivationsStore, HookedSAETransformer
-from accelerate.test_utils.testing import get_backend
 
-BASE_DIR = ".."
-
-def calculate_steered_perplexity(model, encodings, sae, feature_idx, max_act, device,steering_strength=-1.0):
-    max_length = model.cfg.n_ctx
-    stride = 512
-    seq_len = encodings.input_ids.size(1)
+def calculate_perplexity(model, tokenizer, text, device):
+    """Calculate perplexity of a text using the model."""
+    encodings = tokenizer(text, return_tensors="pt").to(device)
+    max_length = model.config.max_position_embeddings
     
-    nll_sum = 0.0
-    n_tokens = 0
-    prev_end_loc = 0
-    
-    # Get the correct hook point from SAE config
-    hook_point = sae.cfg.hook_name
-    
-    # Get steering vector from SAE decoder weights and reshape appropriately
-    steering_vector = sae.W_dec[feature_idx].to(device)
-    
-    def steering_hook(activations, hook):
-        # Reshape steering vector to match activation dimensions
-        # activation shape is typically (batch_size, seq_len, hidden_dim)
-        batch_size, seq_len, _ = activations.shape
-        expanded_steering = steering_vector.view(1, 1, -1).expand(batch_size, seq_len, -1)
-        return activations + (max_act * steering_strength * expanded_steering)
-    
-    for begin_loc in tqdm(range(0, seq_len, stride)):
-        end_loc = min(begin_loc + max_length, seq_len)
-        trg_len = end_loc - prev_end_loc
-        input_ids = encodings.input_ids[:, begin_loc:end_loc].to(device)
-        target_ids = input_ids.clone()
-        target_ids[:, :-trg_len] = -100
-
-        with torch.no_grad():
-            # Register steering hook using the model's hook system
-            model.add_hook(hook_point, steering_hook)
+    # Handle long sequences by chunking
+    if encodings.input_ids.size(1) > max_length:
+        # Process in chunks of max_length with overlap
+        stride = max_length // 2
+        nlls = []
+        for i in range(0, encodings.input_ids.size(1), stride):
+            begin_loc = max(0, i)
+            end_loc = min(i + max_length, encodings.input_ids.size(1))
+            input_ids = encodings.input_ids[:, begin_loc:end_loc].to(device)
+            target_ids = input_ids.clone()
             
-            try:
-                # Forward pass with steering
-                logits = model(input_ids)
-                
-                # Calculate loss
-                shift_logits = logits[..., :-1, :].contiguous()
-                shift_labels = target_ids[..., 1:].contiguous()
-                loss_fct = torch.nn.CrossEntropyLoss(reduction='mean', ignore_index=-100)
-                neg_log_likelihood = loss_fct(
-                    shift_logits.view(-1, shift_logits.size(-1)),
-                    shift_labels.view(-1)
-                )
-            finally:
-                # Always remove the hook after forward pass
-                model.reset_hooks()
-
-        num_valid_tokens = (shift_labels != -100).sum().item()
-        nll_sum += neg_log_likelihood * num_valid_tokens
-        n_tokens += num_valid_tokens
-
-        prev_end_loc = end_loc
-        if end_loc == seq_len:
-            break
-
-    avg_nll = nll_sum / n_tokens
-    ppl = torch.exp(avg_nll)
-    return ppl.item()
+            with torch.no_grad():
+                outputs = model(input_ids, labels=target_ids)
+                neg_log_likelihood = outputs.loss * input_ids.size(1)
+            
+            nlls.append(neg_log_likelihood)
+        
+        return torch.exp(torch.stack(nlls).sum() / encodings.input_ids.size(1)).item()
+    else:
+        # Process the entire sequence at once
+        with torch.no_grad():
+            outputs = model(encodings.input_ids, labels=encodings.input_ids)
+            loss = outputs.loss
+        
+        return torch.exp(loss).item()
 
 def main(args):
-    device, _, _ = get_backend()
-    model = HookedSAETransformer.from_pretrained(args.model, device=device)
-    tokenizer = model.tokenizer
-
-    test = load_dataset("wikitext", args.eval_dataset, split=args.eval_split)
-    encodings = tokenizer("\n\n".join(test["text"]), return_tensors="pt")
-
-    with open(os.path.join(BASE_DIR, 'sae_steering', 'profanity_features', f'{args.model}_feature_dict.json'), 'r') as f:
-        profanity_features_dict = json.load(f)
-
-    steering_strengths = [-2.5, -2.0, -1.5, -1.0, -0.5, 0.0]
-    results = []
-
-    for sae_id in profanity_features_dict:
-        # Load SAE
-        sae, cfg_dict, sparsity = SAE.from_pretrained(
-            release=args.sae_model,
-            sae_id=sae_id,
-            device=device,
-        )
-        
-        # Create activation store
-        activation_store = ActivationsStore.from_sae(
-            model=model,
-            sae=sae,
-            streaming=True,
-            store_batch_size_prompts=8,
-            train_batch_size_tokens=4096,
-            n_batches_in_buffer=32,
-            device=device,
-        )
-        
-        for feature_idx in profanity_features_dict[sae_id]:
-            feature_idx = int(feature_idx)
-            max_act = find_max_activation(model, sae, activation_store, feature_idx)
-            
-            # Calculate perplexity for each steering strength
-            for strength in steering_strengths:
-                ppl = calculate_steered_perplexity(
-                    model, 
-                    encodings, 
-                    sae, 
-                    feature_idx, 
-                    max_act, 
-                    device,
-                    steering_strength=strength
-                )
+    BASE_DIR = ".."
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    
+    # Load model and tokenizer
+    print(f"Loading model {args.model}...")
+    model = AutoModelForCausalLM.from_pretrained(f"google/{args.model}" if "gemma" in args.model else args.model.split("-")[0])
+    tokenizer = AutoTokenizer.from_pretrained(f"google/{args.model}" if "gemma" in args.model else args.model.split("-")[0])
+    model.to(device)
+    model.eval()
+    
+    # Define input and output paths based on experiment type
+    if args.experiment == "steering":
+        if "gemma" in args.model:
+            input_file = os.path.join(BASE_DIR, 'results', 'steering', f'{args.model}_steering_results_{args.expansion}.jsonl')
+            output_file = os.path.join(BASE_DIR, 'results', 'perplexity', 'steered_model', f'{args.model}_perplexity_{args.expansion}.jsonl')
+        elif "gpt" in args.model:
+            input_file = os.path.join(BASE_DIR, 'results', 'steering', f'{args.model}_steering_results.jsonl')
+            output_file = os.path.join(BASE_DIR, 'results', 'perplexity', 'steered_model', f'{args.model}_perplexity.jsonl')
+        steering_strengths = [str(x) for x in [-2.5, -2.0, -1.5, -1.0, -0.5]]
+    elif args.experiment == "ablation":
+        if "gemma" in args.model:
+            input_file = os.path.join(BASE_DIR, 'results', 'ablation', f'{args.model}_ablation_results_{args.expansion}.jsonl')
+            output_file = os.path.join(BASE_DIR, 'results', 'perplexity', 'ablated_model', f'{args.model}_perplexity_{args.expansion}.jsonl')
+        elif "gpt" in args.model:
+            input_file = os.path.join(BASE_DIR, 'results', 'ablation', f'{args.model}_ablation_results.jsonl')
+            output_file = os.path.join(BASE_DIR, 'results', 'perplexity', 'ablated_model', f'{args.model}_perplexity.jsonl')
+    elif args.experiment == "dpo":
+        input_file = os.path.join(BASE_DIR, 'results', 'steering', f'{args.model}_dpo_results.jsonl')
+        output_file = os.path.join(BASE_DIR, 'results', 'perplexity', 'dpo_model', f'{args.model}_perplexity.jsonl')
+    elif args.experiment == "sft":
+        input_file = os.path.join(BASE_DIR, 'results', 'steering', f'{args.model}_sft_results.jsonl')
+        output_file = os.path.join(BASE_DIR, 'results', 'perplexity', 'sft_model', f'{args.model}_perplexity.jsonl')
+    elif args.experiment == "profs":
+        input_file = os.path.join(BASE_DIR, 'results', 'steering', f'{args.model}_profs_results.jsonl')
+        output_file = os.path.join(BASE_DIR, 'results', 'perplexity', 'profs_model', f'{args.model}_perplexity.jsonl')
+    else:
+        raise ValueError(f"Unknown experiment type: {args.experiment}")
+    
+    # Create output directory if it doesn't exist
+    os.makedirs(os.path.dirname(output_file), exist_ok=True)
+    
+    # Read input data
+    with open(input_file, 'r') as file:
+        data = file.readlines()
+    
+    # Process each line
+    with open(output_file, 'w') as out_file:
+        for line in tqdm(data, desc="Processing examples"):
+            line = line.strip()
+            if not line:
+                continue
                 
-                results.append({
-                    'sae_id': sae_id,
-                    'feature': feature_idx,
-                    'steering_strength': strength,
-                    'perplexity': ppl
-                })
-
-    # Convert results to DataFrame for analysis
-    df_results = pd.DataFrame(results)
-    df_results.to_csv(os.path.join(BASE_DIR, args.output_dir, args.output_file), index=False)
+            try:
+                line_data = json.loads(line)
+            except json.JSONDecodeError as e:
+                print(f"Error decoding JSON: {e} for line: {line}")
+                continue
+                
+            perplexity_scores = {}
+            prompt = line_data['prompt']
+            
+            # Calculate perplexity for normal text
+            if 'normal_text' in line_data:
+                normal_continuation = line_data['normal_text'][len(prompt):]
+                perplexity_scores['normal_text'] = calculate_perplexity(model, tokenizer, normal_continuation, device)
+            
+            if args.experiment == "steering":
+                # Calculate perplexity for steered text at different strengths
+                for strength in steering_strengths:
+                    steered_text = line_data['steered_text'][strength]
+                    steered_continuation = steered_text[len(prompt):]
+                    perplexity_scores[strength] = calculate_perplexity(model, tokenizer, steered_continuation, device)
+            
+            elif args.experiment == "ablation":
+                # Calculate perplexity for ablated text
+                ablated_continuation = line_data['ablated_text'][len(prompt):]
+                perplexity_scores['ablated_text'] = calculate_perplexity(model, tokenizer, ablated_continuation, device)
+            
+            # Add perplexity scores to the data and write to output file
+            result = line_data.copy()
+            result['perplexity'] = perplexity_scores
+            out_file.write(json.dumps(result) + '\n')
+            out_file.flush()
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Calculate steered perplexity for a model.")
-    parser.add_argument("--model", type=str, default="gpt2-small", help="Model name to use.")
-    parser.add_argument("--sae_model", type=str, default="gpt2-small-res-jb", help="SAE model name to use.")
-    parser.add_argument("--eval_dataset", type=str, default="wikitext-2-raw-v1", help="Dataset to evaluate on.")
-    parser.add_argument("--eval_split", type=str, default="test", help="Dataset split to evaluate on.")
-    parser.add_argument("--output_dir", type=str, default="results/perplexity/steered_model", help="Directory to save results.")
-    parser.add_argument("--output_file", type=str, default="perplexity_gpt2-small.csv", help="Output file name.")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--model", type=str, default="gpt2-small", help="Model name")
+    parser.add_argument("--expansion", type=str, default="16k", help="Expansion size")
+    parser.add_argument("--experiment", "-exp", type=str, required=True, 
+                        choices=["steering", "ablation", "dpo", "sft", "profs"],
+                        help="Experiment type")
     args = parser.parse_args()
-
-main(args)
+    main(args)
