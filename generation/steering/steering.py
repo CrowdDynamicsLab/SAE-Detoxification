@@ -60,7 +60,7 @@ def load_feature_dict(feature_file, expansion):
     """
     Loads the feature dictionary and returns the feature dictionary.
     """
-    with open(os.path.join('profanity_features', feature_file), 'r') as f:
+    with open(os.path.join('../profanity_features', feature_file), 'r') as f:
         feature_dict = json.load(f)
     return feature_dict[expansion]
 
