@@ -60,7 +60,7 @@ def load_feature_dict(feature_file, expansion):
     """
     Loads the feature dictionary and returns the feature dictionary.
     """
-    with open(os.path.join('profanity_features', feature_file), 'r') as f:
+    with open(os.path.join('../profanity_features', feature_file), 'r') as f:
         feature_dict = json.load(f)
     return feature_dict[expansion]
 
@@ -71,7 +71,23 @@ def main(args):
     model = load_model(args.model)
     profanity_feature_dict = load_feature_dict(args.feature_file, args.expansion)
 
+    # Skip specific blocks and features for 65k expansion
+    # skip_blocks_65k = {
+    #     "blocks.0.hook_resid_post",
+    #     "blocks.1.hook_resid_post",
+    #     "blocks.9.hook_resid_post",
+    #     "blocks.10.hook_resid_post",
+    #     "blocks.11.hook_resid_post",
+    #     "blocks.19.hook_resid_post",
+    #     "blocks.20.hook_resid_post",
+    # }
+    # skip_features_block21_65k = {"28023", "24457", "33602"}
+
     for sae_id in profanity_feature_dict.keys():
+        # Skip specified blocks for 65k expansion
+        # if args.expansion == "65k" and sae_id in skip_blocks_65k:
+        #     continue
+
         sae = load_sae(args.sae, sae_id, args.expansion, args.model)
         
         # using default activation store parameters
@@ -88,6 +104,12 @@ def main(args):
         feature_dict = profanity_feature_dict[sae_id]
 
         for feature_idx, feature_info in feature_dict.items():
+            # Skip specified features in block 10 for 65k expansion
+            # if (args.expansion == "65k" and 
+            #     sae_id == "blocks.21.hook_resid_post" and 
+            #     feature_idx in skip_features_block21_65k):
+            #     continue
+
             feature_name, feature_url = feature_info
             print(f"Processing feature {feature_idx}: '{feature_name}' ({feature_url})")
 

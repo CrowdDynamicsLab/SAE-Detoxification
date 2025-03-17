@@ -60,13 +60,13 @@ def load_feature_dict(feature_file, expansion):
     """
     Loads the feature dictionary and returns the feature dictionary.
     """
-    with open(os.path.join('profanity_features', feature_file), 'r') as f:
+    with open(os.path.join('../profanity_features', feature_file), 'r') as f:
         feature_dict = json.load(f)
     return feature_dict[expansion]
 
 def main(args):
     """
-    Main function to run the ablatino experiment.
+    Main function to run the ablation experiment.
     """
     model = load_model(args.model)
     profanity_feature_dict = load_feature_dict(args.feature_file, args.expansion)
